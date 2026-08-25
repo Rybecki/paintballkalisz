@@ -6,6 +6,7 @@ import { BOOKING_URL, PHONE_NUMBER, PHONE_NUMBER_CLEAN, SERVICES } from '../data
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
+  const [mobileOfferOpen, setMobileOfferOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
@@ -14,6 +15,7 @@ export default function Header() {
   const closeMenu = () => {
     setMobileMenuOpen(false);
     setOfferOpen(false);
+    setMobileOfferOpen(false);
   };
 
   useEffect(() => {
@@ -27,6 +29,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen]);
+
   const transparent = isHome && !scrolled && !mobileMenuOpen;
 
   const linkClass = (active: boolean) =>
@@ -34,6 +45,13 @@ export default function Header() {
       active
         ? 'text-white border-[#f59e0b]'
         : 'text-white border-transparent hover:text-white/80 hover:border-white/40'
+    }`;
+
+  const mobileLinkClass = (active: boolean) =>
+    `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
+      active
+        ? 'bg-[#22292f] text-[#f59e0b] font-semibold'
+        : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
     }`;
 
   return (
@@ -183,91 +201,101 @@ export default function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#22292f] bg-[#161a1d]/98 backdrop-blur-md px-4 pt-3 pb-6 space-y-3 max-h-[75vh] overflow-y-auto">
-          <ul className="space-y-1">
-            <li>
-              <NavLink
-                to="/"
-                end
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'bg-[#22292f] text-[#f59e0b] font-semibold' : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
-                  }`
-                }
-              >
-                Strona główna
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/o-nas"
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'bg-[#22292f] text-[#f59e0b] font-semibold' : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
-                  }`
-                }
-              >
-                O nas
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/oferta"
-                end
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'bg-[#22292f] text-[#f59e0b] font-semibold' : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
-                  }`
-                }
-              >
-                Oferta
-              </NavLink>
-              <ul className="ml-3 mt-1 space-y-0.5 border-l border-[#2a3238] pl-3">
-                {SERVICES.map((service) => (
-                  <li key={service.id}>
-                    <Link
-                      to={`/oferta/${service.slug}`}
-                      onClick={closeMenu}
-                      className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#9ca3af] hover:text-[#f59e0b]"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            <li>
-              <NavLink
-                to="/cennik"
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'bg-[#22292f] text-[#f59e0b] font-semibold' : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
-                  }`
-                }
-              >
-                Cennik
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/kontakt"
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `font-display block px-3 py-2.5 rounded-md text-base font-medium uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'bg-[#22292f] text-[#f59e0b] font-semibold' : 'text-[#d1d5db] hover:bg-[#1f252b] hover:text-white'
-                  }`
-                }
-              >
-                Kontakt
-              </NavLink>
-            </li>
-          </ul>
+        <div className="md:hidden fixed inset-x-0 top-[5.5rem] sm:top-24 bottom-0 z-40 flex flex-col border-t border-[#22292f] bg-[#161a1d]">
+          <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-3 pb-2">
+            <ul className="space-y-1">
+              <li>
+                <NavLink
+                  to="/"
+                  end
+                  onClick={closeMenu}
+                  className={({ isActive }) => mobileLinkClass(isActive)}
+                >
+                  Strona główna
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/o-nas"
+                  onClick={closeMenu}
+                  className={({ isActive }) => mobileLinkClass(isActive)}
+                >
+                  O nas
+                </NavLink>
+              </li>
+              <li>
+                <div className="flex items-stretch gap-1">
+                  <NavLink
+                    to="/oferta"
+                    end
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      `${mobileLinkClass(isActive || isOfferSection)} flex-1`
+                    }
+                  >
+                    Oferta
+                  </NavLink>
+                  <button
+                    type="button"
+                    onClick={() => setMobileOfferOpen((v) => !v)}
+                    className="shrink-0 px-3 rounded-md text-[#d1d5db] hover:bg-[#1f252b] hover:text-[#f59e0b] transition-colors"
+                    aria-expanded={mobileOfferOpen}
+                    aria-label={mobileOfferOpen ? 'Zwiń ofertę' : 'Rozwiń ofertę'}
+                  >
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform duration-200 ${
+                        mobileOfferOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+                {mobileOfferOpen && (
+                  <ul className="ml-3 mt-1 mb-1 space-y-0.5 border-l border-[#2a3238] pl-3">
+                    <li>
+                      <Link
+                        to="/oferta"
+                        onClick={closeMenu}
+                        className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#f59e0b] hover:text-[#fbbf24]"
+                      >
+                        Wszystkie atrakcje
+                      </Link>
+                    </li>
+                    {SERVICES.map((service) => (
+                      <li key={service.id}>
+                        <Link
+                          to={`/oferta/${service.slug}`}
+                          onClick={closeMenu}
+                          className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#9ca3af] hover:text-[#f59e0b]"
+                        >
+                          {service.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+              <li>
+                <NavLink
+                  to="/cennik"
+                  onClick={closeMenu}
+                  className={({ isActive }) => mobileLinkClass(isActive)}
+                >
+                  Cennik
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/kontakt"
+                  onClick={closeMenu}
+                  className={({ isActive }) => mobileLinkClass(isActive)}
+                >
+                  Kontakt
+                </NavLink>
+              </li>
+            </ul>
+          </nav>
 
-          <div className="pt-3 border-t border-[#22292f] space-y-2">
+          <div className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#22292f] space-y-2 bg-[#161a1d]">
             <a
               href={BOOKING_URL}
               target="_blank"
