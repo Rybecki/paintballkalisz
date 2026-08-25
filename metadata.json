@@ -1,0 +1,6 @@
+{
+  "name": "Paintball Kalisz",
+  "description": "Nowoczesna strona internetowa dla Paintball Kalisz - paintball, lasertag, archery tag, axe master i kajaki w Kaliszu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
