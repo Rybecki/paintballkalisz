@@ -57,149 +57,142 @@ export default function Header() {
 
   const mobileMenu = mobileMenuOpen
     ? createPortal(
-        <div
-          className="md:hidden fixed inset-0 z-[60] flex flex-col bg-[#161a1d]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu nawigacji"
-        >
-          <div className="shrink-0 h-[5.5rem] sm:h-24 border-b border-[#22292f] px-4 sm:px-6 flex items-center justify-between">
-            <Link
-              to="/"
-              onClick={closeMenu}
-              className="flex items-center"
-              aria-label="Paintball Kalisz - Strona główna"
-            >
-              <img
-                src="/images/logo.png?v=2"
-                alt="Paintball Kalisz"
-                width={80}
-                height={80}
-                className="h-[4.25rem] w-[4.25rem] sm:h-20 sm:w-20 object-contain"
-              />
-            </Link>
-            <button
-              type="button"
-              onClick={closeMenu}
-              className="p-2 rounded-md text-[#e5e7eb] hover:text-white hover:bg-white/10"
-              aria-label="Zamknij menu"
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-
-          <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-3 pb-2">
-            <ul className="space-y-1">
-              <li>
-                <NavLink
-                  to="/"
-                  end
-                  onClick={closeMenu}
-                  className={({ isActive }) => mobileLinkClass(isActive)}
-                >
-                  Strona główna
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/o-nas"
-                  onClick={closeMenu}
-                  className={({ isActive }) => mobileLinkClass(isActive)}
-                >
-                  O nas
-                </NavLink>
-              </li>
-              <li>
-                <div className="flex items-stretch gap-1">
+        <>
+          <button
+            type="button"
+            className="md:hidden fixed top-[5.5rem] sm:top-24 inset-x-0 bottom-0 z-[60] bg-black/55"
+            aria-label="Zamknij menu"
+            onClick={closeMenu}
+          />
+          <div
+            className="md:hidden fixed top-[5.5rem] sm:top-24 inset-x-0 z-[61] max-h-[calc(100dvh-5.5rem)] sm:max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-b border-[#22292f] bg-[#161a1d] shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu nawigacji"
+          >
+            <nav className="px-4 pt-3 pb-2">
+              <ul className="space-y-1">
+                <li>
                   <NavLink
-                    to="/oferta"
+                    to="/"
                     end
                     onClick={closeMenu}
-                    className={({ isActive }) =>
-                      `${mobileLinkClass(isActive || isOfferSection)} flex-1`
-                    }
+                    className={({ isActive }) => mobileLinkClass(isActive)}
                   >
-                    Oferta
+                    Strona główna
                   </NavLink>
-                  <button
-                    type="button"
-                    onClick={() => setMobileOfferOpen((v) => !v)}
-                    className="shrink-0 px-3 rounded-md text-[#d1d5db] hover:bg-[#1f252b] hover:text-[#f59e0b] transition-colors"
-                    aria-expanded={mobileOfferOpen}
-                    aria-label={mobileOfferOpen ? 'Zwiń ofertę' : 'Rozwiń ofertę'}
+                </li>
+                <li>
+                  <NavLink
+                    to="/o-nas"
+                    onClick={closeMenu}
+                    className={({ isActive }) => mobileLinkClass(isActive)}
                   >
-                    <ChevronDown
-                      className={`w-5 h-5 transition-transform duration-200 ${
-                        mobileOfferOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
-                {mobileOfferOpen && (
-                  <ul className="ml-3 mt-1 mb-1 space-y-0.5 border-l border-[#2a3238] pl-3">
-                    <li>
-                      <Link
-                        to="/oferta"
-                        onClick={closeMenu}
-                        className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#f59e0b] hover:text-[#fbbf24]"
-                      >
-                        Wszystkie atrakcje
-                      </Link>
-                    </li>
-                    {SERVICES.map((service) => (
-                      <li key={service.id}>
+                    O nas
+                  </NavLink>
+                </li>
+                <li>
+                  <div
+                    className={`flex items-center gap-1.5 px-3 py-2.5 rounded-md ${
+                      isOfferSection
+                        ? 'bg-[#22292f] text-[#f59e0b]'
+                        : 'text-[#d1d5db]'
+                    }`}
+                  >
+                    <NavLink
+                      to="/oferta"
+                      end
+                      onClick={closeMenu}
+                      className={({ isActive }) =>
+                        `font-display text-base font-medium uppercase tracking-[0.08em] transition-colors ${
+                          isActive || isOfferSection
+                            ? 'text-[#f59e0b] font-semibold'
+                            : 'text-[#d1d5db] hover:text-white'
+                        }`
+                      }
+                    >
+                      Oferta
+                    </NavLink>
+                    <button
+                      type="button"
+                      onClick={() => setMobileOfferOpen((v) => !v)}
+                      className="inline-flex items-center justify-center p-0.5 text-current hover:text-[#f59e0b] transition-colors"
+                      aria-expanded={mobileOfferOpen}
+                      aria-label={mobileOfferOpen ? 'Zwiń ofertę' : 'Rozwiń ofertę'}
+                    >
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          mobileOfferOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                  </div>
+                  {mobileOfferOpen && (
+                    <ul className="ml-3 mt-1 mb-1 space-y-0.5 border-l border-[#2a3238] pl-3">
+                      <li>
                         <Link
-                          to={`/oferta/${service.slug}`}
+                          to="/oferta"
                           onClick={closeMenu}
-                          className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#9ca3af] hover:text-[#f59e0b]"
+                          className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#f59e0b] hover:text-[#fbbf24]"
                         >
-                          {service.title}
+                          Wszystkie atrakcje
                         </Link>
                       </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-              <li>
-                <NavLink
-                  to="/cennik"
-                  onClick={closeMenu}
-                  className={({ isActive }) => mobileLinkClass(isActive)}
-                >
-                  Cennik
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/kontakt"
-                  onClick={closeMenu}
-                  className={({ isActive }) => mobileLinkClass(isActive)}
-                >
-                  Kontakt
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
+                      {SERVICES.map((service) => (
+                        <li key={service.id}>
+                          <Link
+                            to={`/oferta/${service.slug}`}
+                            onClick={closeMenu}
+                            className="font-display block px-2 py-2 text-sm uppercase tracking-[0.06em] text-[#9ca3af] hover:text-[#f59e0b]"
+                          >
+                            {service.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+                <li>
+                  <NavLink
+                    to="/cennik"
+                    onClick={closeMenu}
+                    className={({ isActive }) => mobileLinkClass(isActive)}
+                  >
+                    Cennik
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/kontakt"
+                    onClick={closeMenu}
+                    className={({ isActive }) => mobileLinkClass(isActive)}
+                  >
+                    Kontakt
+                  </NavLink>
+                </li>
+              </ul>
+            </nav>
 
-          <div className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#22292f] space-y-2">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-display w-full flex items-center justify-center px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#131618] bg-[#f59e0b] hover:bg-[#d97706] rounded-md shadow transition-colors"
-            >
-              <span>ZAREZERWUJ ONLINE</span>
-              <ExternalLink className="w-4 h-4 ml-2" />
-            </a>
-            <a
-              href={`tel:${PHONE_NUMBER_CLEAN}`}
-              className="font-display w-full flex items-center justify-center px-4 py-2.5 text-sm font-semibold tracking-[0.06em] text-[#f59e0b] bg-transparent border border-[#f59e0b] hover:bg-[#f59e0b]/10 rounded-md transition-colors"
-            >
-              <Phone className="w-4 h-4 mr-2" aria-hidden="true" />
-              <span>{PHONE_NUMBER}</span>
-            </a>
+            <div className="px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#22292f] space-y-2">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-display w-full flex items-center justify-center px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#131618] bg-[#f59e0b] hover:bg-[#d97706] rounded-md shadow transition-colors"
+              >
+                <span>ZAREZERWUJ ONLINE</span>
+                <ExternalLink className="w-4 h-4 ml-2" />
+              </a>
+              <a
+                href={`tel:${PHONE_NUMBER_CLEAN}`}
+                className="font-display w-full flex items-center justify-center px-4 py-2.5 text-sm font-semibold tracking-[0.06em] text-[#f59e0b] bg-transparent border border-[#f59e0b] hover:bg-[#f59e0b]/10 rounded-md transition-colors"
+              >
+                <Phone className="w-4 h-4 mr-2" aria-hidden="true" />
+                <span>{PHONE_NUMBER}</span>
+              </a>
+            </div>
           </div>
-        </div>,
+        </>,
         document.body
       )
     : null;
