@@ -20,8 +20,11 @@ export default function Footer() {
                 height={112}
                 className="h-24 w-24 sm:h-28 sm:w-28 object-contain transition-transform duration-200 group-hover:scale-105"
               />
-              <span className="font-display text-xl font-semibold tracking-[0.08em] text-[#f3f4f6] uppercase">
-                PAINTBALL <span className="text-[#f59e0b]">KALISZ</span>
+              <span className="font-brand text-3xl sm:text-4xl uppercase leading-none tracking-wide">
+                <span className="relative z-0 block text-[#f3f4f6]">Paintball</span>
+                <span className="relative z-10 block text-[#f59e0b] -mt-1.5 sm:-mt-2">
+                  Kalisz
+                </span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-[#8b949e]">

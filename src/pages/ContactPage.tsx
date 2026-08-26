@@ -96,24 +96,26 @@ export default function ContactPage() {
                   <span>Rezerwacje</span>
                 </h2>
 
-                <div className="space-y-3">
+                <div className="flex flex-col gap-3">
                   <p className="text-sm text-[#9ca3af]">
                     Rezerwacje telefoniczne lub poprzez formularz online.
                   </p>
-                  
+
                   <a
                     href="tel:+48725699998"
-                    className="inline-block text-2xl font-extrabold text-[#f59e0b] hover:text-[#fbbf24] transition-colors"
+                    className="block text-2xl font-extrabold text-[#f59e0b] hover:text-[#fbbf24] transition-colors"
                   >
                     {PHONE_NUMBER}
                   </a>
 
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-[#e5e7eb] hover:text-[#f59e0b] transition-colors break-all"
+                    className="block text-sm sm:text-base font-medium text-[#e5e7eb] hover:text-[#f59e0b] transition-colors break-all"
                   >
-                    <Mail className="w-4 h-4 text-[#f59e0b] shrink-0" />
-                    <span>{CONTACT_EMAIL}</span>
+                    <span className="inline-flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-[#f59e0b] shrink-0" />
+                      <span>{CONTACT_EMAIL}</span>
+                    </span>
                   </a>
                 </div>
 
