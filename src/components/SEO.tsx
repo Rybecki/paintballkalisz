@@ -57,7 +57,7 @@ export default function SEO({
     upsertMeta('property', 'og:description', desc);
     upsertMeta('property', 'og:image', absoluteImage);
 
-    upsertMeta('name', 'twitter:card', 'summary');
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', desc);
     upsertMeta('name', 'twitter:image', absoluteImage);

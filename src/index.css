@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-brand: 'Anton', Impact, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 

@@ -22,8 +22,11 @@ export default function HomePage() {
         <HeroSlideshow />
 
         <Reveal immediate className="relative z-10 max-w-4xl mx-auto space-y-8 pb-10">
-          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.06em] text-white uppercase drop-shadow-lg">
-            PAINTBALL <span className="text-[#f59e0b]">KALISZ</span>
+          <h1 className="font-brand text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl uppercase drop-shadow-lg leading-none tracking-wide">
+            <span className="relative z-0 block text-white">Paintball</span>
+            <span className="relative z-10 block text-[#f59e0b] -mt-3 sm:-mt-5 md:-mt-7 lg:-mt-8">
+              Kalisz
+            </span>
           </h1>
 
           <p className="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-[#e5e7eb]/90 leading-relaxed font-normal drop-shadow-md">

@@ -2,7 +2,7 @@ import { ServiceItem, PricingGroup, ExtraOption, OfferFilter } from '../types';
 
 export const SITE_URL = "https://paintballkalisz.pl";
 export const SITE_NAME = "Paintball Kalisz";
-export const DEFAULT_OG_IMAGE = "/images/logo.png";
+export const DEFAULT_OG_IMAGE = "/images/og.jpg";
 
 export const BOOKING_URL = "https://g1b60120607ba85-rd4dqs8g2eqr8rok.adb.eu-paris-1.oraclecloudapps.com/ords/r/paintball/rezerwacje-klient/rezerwacja?session=108559166638014";
 export const PHONE_NUMBER = "+48 725 699 998";
@@ -79,6 +79,7 @@ export const SERVICES: ServiceItem[] = [
     priceNote: "Od 100 zł / os.",
     imageAlt: "Paintball Kalisz - drużyna w biegu na poligonie",
     imageSrc: "/images/services/paintball.jpg",
+    logoSrc: "/images/logo.png",
     filters: ["mlodziez", "dorosli", "integracje", "kawalerskie", "urodziny", "dzieci"],
   },
   {

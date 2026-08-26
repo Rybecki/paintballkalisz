@@ -150,7 +150,9 @@ export default function OfferPage() {
                     <img
                       src={service.logoSrc}
                       alt=""
-                      className="pointer-events-none absolute top-3 left-1/2 z-20 h-24 w-24 sm:h-28 sm:w-28 -translate-x-1/2 object-contain drop-shadow-lg"
+                      className={`pointer-events-none absolute z-20 h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-lg ${
+                        service.ribbon ? 'top-12 left-3' : 'top-3 left-3'
+                      }`}
                       loading="lazy"
                       aria-hidden="true"
                     />
