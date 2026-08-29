@@ -143,7 +143,10 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal>
-          <div className="bg-[#181d21] border border-[#242b30] rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row-reverse items-stretch gap-8 lg:gap-10">
+          <div
+            id="strefa-chillout"
+            className="scroll-mt-28 bg-[#181d21] border border-[#242b30] rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row-reverse items-stretch gap-8 lg:gap-10"
+          >
             <div className="max-w-xl space-y-4 flex flex-col justify-center lg:w-[42%] shrink-0">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f3f4f6] uppercase tracking-[0.08em]">
                 Strefa chillout
