@@ -123,12 +123,12 @@ export const SERVICES: ServiceItem[] = [
       "Bezpieczna i bezbolesna zabawa",
     ],
     category: "Bezpieczny paintball",
-    suitableFor: "Dzieci 7–12 lat, grupy szkolne, urodziny",
+    suitableFor: "Dzieci 9–12 lat, grupy szkolne, urodziny",
     priceNote: "Od 700 zł / grupa do 10 os.",
     imageAlt: "Paintball dla dzieci Kalisz - grupa w wyposażeniu na poligonie",
     imageSrc: "/images/services/paintball-dzieci.jpg",
     logoSrc: "/images/logos/paintball-dzieci.png",
-    cardNote: "Dla dzieci 7–12 lat",
+    cardNote: "Dla dzieci 9–12 lat",
     filters: ["dzieci", "urodziny"],
   },
   {
@@ -151,11 +151,11 @@ export const SERVICES: ServiceItem[] = [
       "Dużo ruchu, emocji i świetnej zabawy",
     ],
     category: "Czysta zabawa",
-    suitableFor: "Dzieci, urodziny, wycieczki szkolne, aktywne popołudnie z ekipą",
+    suitableFor: "Dzieci 7–10 lat, urodziny, wycieczki szkolne, aktywne popołudnie z ekipą",
     priceNote: "Od 700 zł / grupa do 10 os.",
     imageAlt: "Gelblaster Kalisz - dzieci podczas bezpiecznej rozgrywki z karabinkami żelowymi",
     imageSrc: "/images/services/gelblaster.jpg",
-    cardNote: "Dla dzieci 7–12 lat",
+    cardNote: "Dla dzieci 7–10 lat",
     filters: ["dzieci", "urodziny"],
   },
   {
@@ -431,7 +431,7 @@ export const PRICING_GROUPS: PricingGroup[] = [
   {
     id: "paintball-dzieci",
     title: "Paintball dla dzieci",
-    subtitle: "7–12 lat · grupa do 10 os.",
+    subtitle: "9–12 lat · grupa do 10 os.",
     serviceSlug: "paintball-dla-dzieci",
     packages: [
       {
@@ -583,7 +583,7 @@ export const PRICING_GROUPS: PricingGroup[] = [
   {
     id: "gelblaster",
     title: "Gelblaster",
-    subtitle: "Grupa do 10 os.",
+    subtitle: "7–10 lat · grupa do 10 os.",
     serviceSlug: "gelblaster",
     packages: [
       {
