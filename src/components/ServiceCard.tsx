@@ -14,9 +14,13 @@ export default function ServiceCard({ service }: ServiceCardProps) {
     switch (service.id) {
       case 'paintball':
         return <Crosshair className="w-8 h-8 text-[#f59e0b]" />;
+      case 'paintball-light':
+        return <Crosshair className="w-8 h-8 text-[#f59e0b]" />;
       case 'paintball-dzieci':
         return <Shield className="w-8 h-8 text-[#f59e0b]" />;
       case 'lasertag':
+        return <Target className="w-8 h-8 text-[#f59e0b]" />;
+      case 'gelblaster':
         return <Target className="w-8 h-8 text-[#f59e0b]" />;
       case 'arrowtag':
       case 'archery-tag':
@@ -73,8 +77,13 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
         <div className="relative z-10 p-5 sm:p-6 space-y-3">
           {service.category !== 'Temat imprezy' && (
-            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
+            <span className="font-display block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
               {service.category}
+            </span>
+          )}
+          {service.cardNote && (
+            <span className="block w-fit font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#131618] bg-[#f59e0b] px-2 py-1 rounded">
+              {service.cardNote}
             </span>
           )}
 

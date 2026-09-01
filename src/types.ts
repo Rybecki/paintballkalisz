@@ -16,6 +16,8 @@ export interface ServiceItem {
   ribbon?: string;
   ribbonTone?: 'green' | 'orange';
   filters: string[];
+  /** Krótka notka na kafelku (np. grupa wiekowa) */
+  cardNote?: string;
 }
 
 export interface KayakRoute {

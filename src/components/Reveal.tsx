@@ -24,7 +24,7 @@ export default function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 24 }}
       {...(immediate
         ? { animate: { opacity: 1, y: 0 } }
         : {
@@ -32,7 +32,7 @@ export default function Reveal({
             viewport: { once: true, amount, margin: '0px 0px -8% 0px' },
           })}
       transition={{
-        duration: 0.6,
+        duration: 0.38,
         ease: [0.22, 1, 0.36, 1],
         delay,
       }}

@@ -36,12 +36,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://paintballkalisz.pl/oferta/paintball-light</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://paintballkalisz.pl/oferta/paintball-dla-dzieci</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://paintballkalisz.pl/oferta/lasertag</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://paintballkalisz.pl/oferta/gelblaster</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

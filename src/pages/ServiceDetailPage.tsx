@@ -3,15 +3,19 @@ import { ExternalLink, Check, ArrowLeft, Calendar, Download } from 'lucide-react
 import SEO from '../components/SEO';
 import PricingSection from '../components/PricingSection';
 import Reveal from '../components/Reveal';
+import PartyExtras from '../components/PartyExtras';
 import KajakiRoutes from '../components/KajakiRoutes';
 import PaintballContent from '../components/PaintballContent';
+import PaintballLightContent from '../components/PaintballLightContent';
 import PaintballDzieciContent from '../components/PaintballDzieciContent';
 import LasertagContent from '../components/LasertagContent';
+import GelblasterContent from '../components/GelblasterContent';
 import ArrowtagContent from '../components/ArrowtagContent';
 import AxeMasterContent from '../components/AxeMasterContent';
 import IntegracjeContent from '../components/IntegracjeContent';
 import WieczoryContent from '../components/WieczoryContent';
 import { PARENTAL_CONSENT_PDF } from '../data/paintballDzieciContent';
+import { PAINTBALL_LIGHT_HERO } from '../data/paintballLightContent';
 import {
   getServiceBySlug,
   getPricingForService,
@@ -29,37 +33,42 @@ export default function ServiceDetailPage() {
   const pricing = getPricingForService(service.slug);
   const isKajaki = service.slug === 'kajaki';
   const isPaintball = service.slug === 'paintball';
+  const isPaintballLight = service.slug === 'paintball-light';
   const isPaintballDzieci = service.slug === 'paintball-dla-dzieci';
   const isLasertag = service.slug === 'lasertag';
+  const isGelblaster = service.slug === 'gelblaster';
   const isArrowtag = service.slug === 'arrowtag';
   const isAxeMaster = service.slug === 'axe-master';
   const isIntegracje = service.slug === 'imprezy-integracyjne';
   const isWieczory = service.slug === 'wieczory-kawalerskie-panienskie';
+  const heroImageSrc = isPaintballLight ? PAINTBALL_LIGHT_HERO : service.imageSrc;
 
   return (
     <div className="bg-[#131618] text-[#e5e7eb] min-h-screen">
       <SEO
         title={`${service.title} | Paintball Kalisz`}
         description={service.shortDescription}
-        image={service.imageSrc || service.logoSrc}
+        image={heroImageSrc || service.logoSrc}
       />
 
       <section className="relative min-h-[45vh] sm:min-h-[50vh] flex items-end overflow-hidden border-b border-[#20272c]">
-        {service.imageSrc && (
+        {heroImageSrc && (
           <div className="absolute inset-0" aria-hidden="true">
             <img
-              src={service.imageSrc}
+              src={heroImageSrc}
               alt=""
               className={`h-full w-full object-cover ${
                 isKajaki
                   ? 'object-bottom'
                   : isPaintball
                     ? 'object-[center_30%]'
-                    : isPaintballDzieci
-                      ? 'object-top'
-                      : isArrowtag
-                        ? 'object-center md:object-[center_28%]'
-                        : 'object-center'
+                    : isPaintballLight
+                      ? 'object-[center_26%]'
+                      : isPaintballDzieci
+                        ? 'object-top'
+                        : isArrowtag
+                          ? 'object-center md:object-[center_28%]'
+                          : 'object-center'
               }`}
             />
             <div className="absolute inset-0 bg-black/45" />
@@ -118,7 +127,7 @@ export default function ServiceDetailPage() {
               </p>
             ))}
 
-            {isPaintballDzieci && (
+            {(isPaintballDzieci || isPaintball) && (
               <a
                 href={PARENTAL_CONSENT_PDF}
                 download="Zgoda-rodzicow-opiekunow-Paintball-Kalisz.pdf"
@@ -154,6 +163,11 @@ export default function ServiceDetailPage() {
               <PaintballContent />
             </Reveal>
           )}
+          {isPaintballLight && (
+            <Reveal>
+              <PaintballLightContent />
+            </Reveal>
+          )}
           {isPaintballDzieci && (
             <Reveal>
               <PaintballDzieciContent />
@@ -162,6 +176,11 @@ export default function ServiceDetailPage() {
           {isLasertag && (
             <Reveal>
               <LasertagContent />
+            </Reveal>
+          )}
+          {isGelblaster && (
+            <Reveal>
+              <GelblasterContent />
             </Reveal>
           )}
           {isArrowtag && (
@@ -182,6 +201,12 @@ export default function ServiceDetailPage() {
           {isWieczory && (
             <Reveal>
               <WieczoryContent />
+            </Reveal>
+          )}
+
+          {pricing.length > 0 && (
+            <Reveal>
+              <PartyExtras />
             </Reveal>
           )}
 

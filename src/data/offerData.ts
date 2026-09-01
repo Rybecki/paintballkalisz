@@ -22,8 +22,8 @@ export const SOCIAL_LINKS = {
 
 export const OFFER_FILTERS: OfferFilter[] = [
   { id: 'all', label: 'Wszystkie' },
-  { id: 'dzieci', label: 'Dla dzieci', group: 'Grupa wiekowa' },
-  { id: 'mlodziez', label: 'Dla młodzieży', group: 'Grupa wiekowa' },
+  { id: 'dzieci', label: 'Dla dzieci (7-12)', group: 'Grupa wiekowa' },
+  { id: 'mlodziez', label: 'Dla młodzieży (12-18)', group: 'Grupa wiekowa' },
   { id: 'dorosli', label: 'Dla dorosłych', group: 'Grupa wiekowa' },
   { id: 'integracje', label: 'Integracje firmowe', group: 'Temat imprezy' },
   { id: 'kawalerskie', label: 'Wieczory kawalerskie / panieńskie', group: 'Temat imprezy' },
@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
     logoSrc: "/images/logos/kajaki.png",
     ribbon: "NOWOŚĆ",
     ribbonTone: "green",
-    filters: ["dzieci", "mlodziez", "dorosli", "integracje"],
+    filters: ["dorosli", "integracje"],
   },
   {
     id: "paintball",
@@ -75,12 +75,38 @@ export const SERVICES: ServiceItem[] = [
       "Ognisko i chill po grze",
     ],
     category: "Gry taktyczne",
-    suitableFor: "Firmy, szkoły, kawalerskie, panieńskie, 18-stki, urodziny od 7 lat",
+    suitableFor: "Firmy, szkoły, kawalerskie, panieńskie, 18-stki - od 12 lat za zgodą rodzica/opiekuna",
     priceNote: "Od 100 zł / os.",
     imageAlt: "Paintball Kalisz - drużyna w biegu na poligonie",
     imageSrc: "/images/services/paintball.jpg",
     logoSrc: "/images/logo.png",
-    filters: ["mlodziez", "dorosli", "integracje", "kawalerskie", "urodziny", "dzieci"],
+    filters: ["mlodziez", "dorosli", "integracje", "kawalerskie", "urodziny"],
+  },
+  {
+    id: "paintball-light",
+    title: "Paintball Light",
+    slug: "paintball-light",
+    tagline: "Lajtowa wersja paintballa - mniejsze kulki 0.50 i lżejsze markery.",
+    shortDescription: "Łagodniejsza formuła klasycznego paintballa - kulki 0.50, lżejsze markery. Idealna dla osób 12–18 lat, wieczorów panieńskich i wycieczek szkolnych.",
+    fullDescription: "Paintball Light to bardziej lajtowa wersja standardowego paintballa. Zamiast klasycznych markerów i pełnej mocy gra toczy się na lżejszym sprzęcie oraz mniejszych kulkach 0.50 - dzięki temu rozgrywka jest łagodniejsza, a emocje nadal pełne adrenaliny.",
+    descriptionParagraphs: [
+      "Zabawa przeznaczona jest przede wszystkim dla osób w wieku 12–18 lat, wieczorów panieńskich oraz wycieczek szkolnych. To świetny wybór, gdy chcecie poczuć klimat poligonu, ale w wariancie Soft - bezpieczniejszym i bardziej komfortowym dla młodszych graczy oraz grup, które dopiero zaczynają przygodę z paintballem.",
+      "Min. 8 osób. Na miejscu zapewniamy lekki marker, małą butlę, mundur, maskę i kulki 0.50. Po grze możecie skorzystać ze strefy chillout i ogniska.",
+    ],
+    features: [
+      "Kulki 0.50 - mniejsza moc niż w klasycznym paintballu",
+      "Lekkie markery i małe butle",
+      "Dla osób 12–18 lat",
+      "Idealne na wieczory panieńskie i wycieczki szkolne",
+      "Min. 8 osób w grupie",
+    ],
+    category: "Gry taktyczne",
+    suitableFor: "12–18 lat, wieczory panieńskie, wycieczki szkolne",
+    priceNote: "Od 90 zł / os.",
+    imageAlt: "Paintball Light Kalisz - lajtowa rozgrywka na poligonie",
+    imageSrc: "/images/services/paintball-light.jpg",
+    logoSrc: "/images/logo.png",
+    filters: ["mlodziez", "kawalerskie", "urodziny"],
   },
   {
     id: "paintball-dzieci",
@@ -96,12 +122,40 @@ export const SERVICES: ServiceItem[] = [
       "Scenariusze prowadzone przez instruktorów",
       "Bezpieczna i bezbolesna zabawa",
     ],
-    category: "Grupa wiekowa",
+    category: "Bezpieczny paintball",
     suitableFor: "Dzieci 7–12 lat, grupy szkolne, urodziny",
     priceNote: "Od 700 zł / grupa do 10 os.",
     imageAlt: "Paintball dla dzieci Kalisz - grupa w wyposażeniu na poligonie",
     imageSrc: "/images/services/paintball-dzieci.jpg",
     logoSrc: "/images/logos/paintball-dzieci.png",
+    cardNote: "Dla dzieci 7–12 lat",
+    filters: ["dzieci", "urodziny"],
+  },
+  {
+    id: "gelblaster",
+    title: "Gelblaster",
+    slug: "gelblaster",
+    tagline: "Wielka frajda dla najmłodszych!",
+    shortDescription: "Pierwsza przygoda z grami taktycznymi - biodegradowalne kulki żelowe, zero bólu, pełna adrenalina.",
+    fullDescription: "Pierwsza przygoda z grami taktycznymi? Gelblaster to świetna opcja dla dzieci, które chcą poczuć emocje prawdziwej drużynowej rozgrywki!",
+    descriptionParagraphs: [
+      "Zamiast klasycznych kulek używamy małych, biodegradowalnych kulek żelowych, które rozpadają się przy trafieniu. Zabawa odbywa się na specjalnie przygotowanym polu, pod okiem prowadzących i z wykorzystaniem odpowiedniego sprzętu ochronnego.",
+      "Gelblaster to idealny wybór na urodziny, imprezy dla dzieci, wycieczki szkolne czy po prostu aktywne popołudnie z ekipą.",
+      "Bezpieczna zabawa. Wielkie emocje. Zero nudy!",
+    ],
+    features: [
+      "Bez bólu i siniaków",
+      "Obowiązkowa ochrona oczu i wyposażenie dostosowane do dzieci",
+      "Drużynowa zabawa i zdrowa rywalizacja",
+      "Biodegradowalne kulki żelowe",
+      "Dużo ruchu, emocji i świetnej zabawy",
+    ],
+    category: "Czysta zabawa",
+    suitableFor: "Dzieci, urodziny, wycieczki szkolne, aktywne popołudnie z ekipą",
+    priceNote: "Od 700 zł / grupa do 10 os.",
+    imageAlt: "Gelblaster Kalisz - dzieci podczas bezpiecznej rozgrywki z karabinkami żelowymi",
+    imageSrc: "/images/services/gelblaster.jpg",
+    cardNote: "Dla dzieci 7–12 lat",
     filters: ["dzieci", "urodziny"],
   },
   {
@@ -124,7 +178,8 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: "Lasertag Jungle Kalisz - gra z repliką G36 na poligonie",
     imageSrc: "/images/services/lasertag.jpg",
     logoSrc: "/images/logos/lasertag.png",
-    filters: ["dzieci", "mlodziez", "dorosli", "integracje", "urodziny"],
+    cardNote: "Dla dzieci 7–12 lat",
+    filters: ["dzieci", "dorosli", "integracje", "urodziny"],
   },
   {
     id: "arrowtag",
@@ -168,7 +223,7 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: "Axe Master Kalisz - siekiery wbite w drewnianą tarczę",
     imageSrc: "/images/services/axe-master.jpg",
     logoSrc: "/images/logos/axe-master.png",
-    filters: ["dorosli", "integracje", "kawalerskie"],
+    filters: ["mlodziez", "dorosli", "integracje", "kawalerskie"],
   },
   {
     id: "integracje",
@@ -210,7 +265,7 @@ export const SERVICES: ServiceItem[] = [
     priceNote: "Wycena indywidualna",
     imageAlt: "Wieczór kawalerski Paintball Kalisz - ekipa na poligonie",
     imageSrc: "/images/services/kawalerskie.jpg",
-    filters: ["mlodziez", "dorosli", "kawalerskie"],
+    filters: ["dorosli", "kawalerskie"],
   },
 ];
 
@@ -313,8 +368,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
   {
     id: "paintball-light",
     title: "Paintball Light 0.50",
-    subtitle: "Min. 8 osób · 12–16 lat + wieczory panieńskie",
-    serviceSlug: "paintball",
+    subtitle: "Min. 8 osób · 12–18 lat + wieczory panieńskie",
+    serviceSlug: "paintball-light",
     footnote: "* W pakietach z ogniskiem możliwość wcześniejszego zamówienia cateringu, zupy, promiennika, grilla, zestaw kawa/herbata.",
     packages: [
       {
@@ -528,7 +583,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
   {
     id: "gelblaster",
     title: "Gelblaster",
-    subtitle: "Grupa do 10 os. · tylko w cenniku",
+    subtitle: "Grupa do 10 os.",
+    serviceSlug: "gelblaster",
     packages: [
       {
         id: "gb-wild-pn-cz",

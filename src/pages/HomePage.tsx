@@ -69,12 +69,12 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {SERVICES.map((service, index) => (
-              <Reveal key={service.id} delay={Math.min(index * 0.06, 0.3)}>
+              <Reveal key={service.id} delay={Math.min(index * 0.04, 0.2)}>
                 <ServiceCard service={service} index={index} />
               </Reveal>
             ))}
 
-            <Reveal delay={0.24}>
+            <Reveal delay={0.16}>
               <div className="group flex flex-col items-center justify-center text-center min-h-[340px] sm:min-h-[380px] rounded-xl border border-dashed border-[#3d4750] hover:border-[#f59e0b]/60 bg-[#181c1f] hover:bg-[#1e2327] p-6 sm:p-8 transition-all duration-300">
                 <h3 className="font-display text-xl sm:text-2xl font-semibold uppercase tracking-[0.04em] text-[#f59e0b] mb-3">
                   Masz własny pomysł?

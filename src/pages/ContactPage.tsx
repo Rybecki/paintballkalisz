@@ -250,8 +250,10 @@ export default function ContactPage() {
                       >
                         <option value="">Wybierz temat...</option>
                         <option value="Paintball">Paintball</option>
+                        <option value="Paintball Light">Paintball Light</option>
                         <option value="Paintball dla dzieci">Paintball dla dzieci</option>
                         <option value="Lasertag">Lasertag</option>
+                        <option value="Gelblaster">Gelblaster</option>
                         <option value="Arrowtag">Arrowtag</option>
                         <option value="Axe Master">Axe Master</option>
                         <option value="Kajaki">Spływy kajakowe Prosną</option>
